@@ -1,0 +1,1822 @@
+<!DOCTYPE html><html lang="vi" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioCell 3D — Mô hình Tế bào Thực vật (Sinh học 10)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#10B981',
+        'cyan-brand': '#06B6D4',
+        'deep-space': '#070B14',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#10B981',
+        'light-on-primary-container': '#00422B',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#A43A3A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#171C25',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#EAEDFB',
+        'light-surface-container-high': '#E5E8F5',
+        'light-on-surface': '#171C25',
+        'light-on-surface-variant': '#3C4A42',
+        'light-outline': '#6C7A71',
+        'light-outline-variant': '#BBCABF',
+        'dark-primary': '#4EDEA3',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#10B981',
+        'dark-on-primary-container': '#00422B',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#650911',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070B14',
+        'dark-on-background': '#DFE2F0',
+        'dark-surface': '#070B14',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#0F131D',
+        'dark-surface-container': '#171C25',
+        'dark-surface-container-high': '#1B2029',
+        'dark-surface-container-highest': '#262A34',
+        'dark-on-surface': '#DFE2F0',
+        'dark-on-surface-variant': '#BBCABF',
+        'dark-outline': '#86948A',
+        'dark-outline-variant': '#3C4A42',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Exo 2"', 'sans-serif'],
+        'headline': ['"Exo 2"', 'sans-serif'],
+        'title': ['"Exo 2"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Exo+2:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    /* CSS Custom Glassmorphism & 3D Tilt Effects */
+    body {
+      background-color: #070B14;
+      color: #DFE2F0;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(23, 28, 37, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-header {
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .view-section {
+      animation: viewFadeSlide 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @keyframes viewFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.22), 0 0 0 1px rgba(6, 182, 212, 0.35);
+    }
+    #canvas-container canvas,
+    #detail-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Fixed Navigation Bar -->
+  <header class="glass-header sticky top-0 z-50 border-b border-dark-outline-variant/60">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Logo -->
+      <a href="#home" onclick="navigateTo(&#39;home&#39;); return false;" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand rounded-sm">
+        <span class="w-9 h-9 rounded-DEFAULT bg-emerald-brand/15 border border-emerald-brand/40 flex items-center justify-center text-dark-primary group-hover:scale-105 transition-transform duration-state-change">
+          <i data-lucide="atom" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="font-headline text-title-md text-dark-on-surface tracking-tight">BioCell <span class="text-dark-primary">3D</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-gutter-xs">
+        <a href="#home" data-nav="home" onclick="navigateTo(&#39;home&#39;); return false;" class="nav-link px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Trang chủ &amp; Mô hình 3D</span>
+        </a>
+        <a href="#organelles" data-nav="organelles" onclick="navigateTo(&#39;organelles&#39;); return false;" class="nav-link px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Thư viện Bào quan</span>
+        </a>
+        <a href="#compare" data-nav="compare" onclick="navigateTo(&#39;compare&#39;); return false;" class="nav-link px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">So sánh Thực vật - Động vật</span>
+        </a>
+        <a href="#quiz" data-nav="quiz" onclick="navigateTo(&#39;quiz&#39;); return false;" class="nav-link px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Luyện tập Trắc nghiệm</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-dark-outline-variant/60 bg-dark-surface-container-low/95 backdrop-blur-lg px-gutter-md py-gutter-md">
+      <nav aria-label="Điều hướng di động" class="flex flex-col gap-gutter-xs">
+        <a href="#home" data-nav="home" onclick="navigateTo(&#39;home&#39;); toggleMobileMenu(false); return false;" class="nav-link-mobile px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg">Trang chủ &amp; Mô hình 3D</a>
+        <a href="#organelles" data-nav="organelles" onclick="navigateTo(&#39;organelles&#39;); toggleMobileMenu(false); return false;" class="nav-link-mobile px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg">Thư viện Bào quan</a>
+        <a href="#compare" data-nav="compare" onclick="navigateTo(&#39;compare&#39;); toggleMobileMenu(false); return false;" class="nav-link-mobile px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg">So sánh Thực vật - Động vật</a>
+        <a href="#quiz" data-nav="quiz" onclick="navigateTo(&#39;quiz&#39;); toggleMobileMenu(false); return false;" class="nav-link-mobile px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg">Luyện tập Trắc nghiệm</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="app-main" class="flex-1 w-full">
+
+    <!-- VIEW 1: HOME & 3D STAGE (#home) -->
+    <section id="view-home" class="view-section max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Hero Section -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pt-gutter-sm">
+        <div class="flex flex-col gap-gutter-md max-w-2xl">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-emerald-brand/15 border border-emerald-brand/30">
+            <i data-lucide="microscope" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">SINH HỌC LỚP 10 • CHƯƠNG TRÌNH GDPT MỚI</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            Khám phá <span class="text-dark-primary">Tế bào Thực vật</span> trong không gian 3D
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Xoay 360°, tách lớp từng bào quan và nhấp trực tiếp vào cấu trúc 3D để nắm vững kiến thức trọng tâm về tế bào nhân thực ở thực vật.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="scrollToViewport()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-emerald-brand text-dark-on-primary font-label text-label-lg hover:bg-dark-primary transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand">
+            <i data-lucide="box" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Khám phá ngay</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="navigateTo(&#39;organelles&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-cyan-brand/30 text-dark-on-surface font-label text-label-lg hover:border-cyan-brand hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-dark-secondary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Thư viện 10 Bào quan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Central 3D Viewport Stage -->
+      <div id="viewport-stage" class="relative w-full h-[540px] md:h-[640px] rounded-xl border border-emerald-brand/30 bg-dark-surface-container-lowest overflow-hidden shadow-2xl">
+        <!-- Three.js Canvas Mount -->
+        <div id="canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Floating Hover Tooltip -->
+        <div id="cell-tooltip" class="pointer-events-none fixed z-50 hidden px-gutter-md py-gutter-sm rounded-DEFAULT glass-panel border border-cyan-brand/50 shadow-lg">
+          <div id="tooltip-vi" class="font-title text-title-md text-dark-on-surface"></div>
+          <div id="tooltip-en" class="font-label text-label-sm text-dark-secondary"></div>
+        </div>
+
+        <!-- Top-Left Legend Badge -->
+        <div class="pointer-events-none absolute top-gutter-md left-gutter-md glass-panel border border-dark-outline-variant/60 rounded-md px-gutter-md py-gutter-sm hidden sm:flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-brand"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Mô hình cắt lớp đa giác • 10 bộ phận</span>
+        </div>
+
+        <!-- Floating 3D Control Toolbar -->
+        <div class="absolute bottom-gutter-lg left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-gutter-sm glass-panel border border-cyan-brand/30 rounded-full px-gutter-md py-gutter-sm max-w-[95%]">
+          <button id="btn-explode" type="button" onclick="toggleExplodedView()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-dark-outline-variant text-dark-on-surface hover:border-emerald-brand font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layers" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Tách lớp</span>
+          </button>
+
+          <button id="btn-plant-only" type="button" onclick="togglePlantHighlight()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-dark-outline-variant text-dark-on-surface hover:border-emerald-brand font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="sprout" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Đặc trưng Thực vật</span>
+          </button>
+
+          <button id="btn-reset-cam" type="button" onclick="resetMainCamera()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-dark-outline-variant text-dark-on-surface hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="rotate-ccw" class="w-4 h-4 text-dark-secondary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Đặt lại góc nhìn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interaction Hint & Quick Jump Pills -->
+      <div class="flex flex-col gap-gutter-md items-center text-center">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Di chuột để xem tên • Kéo để xoay 360° • Click vào bào quan để mở trang chi tiết
+        </p>
+        <div id="quick-organelle-pills" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <!-- Populated dynamically from ORGANELLES_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ORGANELLES LIBRARY (#organelles) -->
+    <section id="view-organelles" class="view-section hidden max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Thư viện Các Bào quan</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+            10 bộ phận cấu tạo nên tế bào thực vật chuẩn chương trình Sinh học 10. Chọn thẻ bất kỳ để xem cấu tạo chi tiết.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-dark-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <input id="organelle-search" type="search" placeholder="Tìm bào quan (vd: Lục lạp, Nhân)..." oninput="renderOrganelleGrid()" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant focus:border-cyan-brand focus:ring-1 focus:ring-cyan-brand font-body text-body-md">
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div role="tablist" aria-label="Phân loại bào quan" class="flex flex-wrap items-center gap-gutter-sm">
+        <button role="tab" aria-selected="true" data-filter="all" onclick="setOrganelleFilter(&#39;all&#39;)" class="filter-tab px-gutter-md py-gutter-sm rounded-full bg-emerald-brand text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">Tất cả (10)</button>
+        <button role="tab" aria-selected="false" data-filter="plant" onclick="setOrganelleFilter(&#39;plant&#39;)" class="filter-tab px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">Đặc trưng Thực vật</button>
+        <button role="tab" aria-selected="false" data-filter="double" onclick="setOrganelleFilter(&#39;double&#39;)" class="filter-tab px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">Màng kép</button>
+        <button role="tab" aria-selected="false" data-filter="single-none" onclick="setOrganelleFilter(&#39;single-none&#39;)" class="filter-tab px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">Màng đơn / Không màng</button>
+      </div>
+
+      <!-- Organelles Grid -->
+      <div id="organelles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: ORGANELLE DETAIL (#detail?id=...) -->
+    <section id="view-detail" class="view-section hidden max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Top Contextual Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <button type="button" onclick="navigateTo(&#39;home&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-panel border border-dark-outline-variant text-dark-on-surface hover:border-emerald-brand font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Quay lại mô hình 3D</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-prev-organelle" type="button" onclick="stepOrganelle(-1)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-panel border border-dark-outline-variant text-dark-on-surface hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Trước</span>
+          </button>
+          <button id="btn-next-organelle" type="button" onclick="stepOrganelle(1)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-panel border border-dark-outline-variant text-dark-on-surface hover:border-cyan-brand font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tiếp theo</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: Dedicated 3D Organelle Viewer -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="relative w-full h-[360px] md:h-[440px] rounded-xl glass-panel border border-cyan-brand/30 bg-dark-surface-container-lowest overflow-hidden">
+            <div id="detail-canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+            <div class="pointer-events-none absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container/80 border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant">
+                Kéo để xoay mô hình phóng đại
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Grade 10 Biology Knowledge -->
+        <div id="detail-content" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PLANT VS ANIMAL COMPARISON (#compare) -->
+    <section id="view-compare" class="view-section hidden max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm max-w-3xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">So sánh Tế bào Thực vật &amp; Động vật</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+          Đối chiếu trực quan những điểm giống và khác nhau cốt lõi giữa hai loại tế bào nhân thực điển hình trong chương trình Sinh học 10.
+        </p>
+      </div>
+
+      <!-- Visual Diagrams Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <article class="glass-panel rounded-md border border-emerald-brand/30 p-gutter-lg flex items-center gap-gutter-lg">
+          <div class="w-24 h-24 shrink-0 flex items-center justify-center rounded-md bg-emerald-brand/10 border border-emerald-brand/30">
+            <svg viewBox="0 0 100 100" class="w-20 h-20" aria-hidden="true">
+              <polygon points="50,6 90,26 90,74 50,94 10,74 10,26" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="4"></polygon>
+              <polygon points="50,13 83,30 83,70 50,87 17,70 17,30" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="3 2"></polygon>
+              <ellipse cx="44" cy="54" rx="20" ry="15" fill="rgba(6,182,212,0.35)" stroke="#4CD7F6" stroke-width="1.5"></ellipse>
+              <circle cx="68" cy="38" r="9" fill="#818CF8"></circle>
+              <ellipse cx="32" cy="34" rx="7" ry="4" fill="#10B981"></ellipse>
+              <ellipse cx="66" cy="68" rx="7" ry="4" fill="#10B981"></ellipse>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">Tế bào Thực vật</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Hình đa giác cố định nhờ thành cellulose, chứa lục lạp quang hợp và không bào trung tâm lớn.
+            </p>
+          </div>
+        </article>
+
+        <article class="glass-panel rounded-md border border-cyan-brand/30 p-gutter-lg flex items-center gap-gutter-lg">
+          <div class="w-24 h-24 shrink-0 flex items-center justify-center rounded-md bg-cyan-brand/10 border border-cyan-brand/30">
+            <svg viewBox="0 0 100 100" class="w-20 h-20" aria-hidden="true">
+              <path d="M50,12 C76,12 90,28 88,52 C86,76 70,88 48,88 C24,88 12,72 14,48 C16,24 28,12 50,12 Z" fill="rgba(6,182,212,0.14)" stroke="#06B6D4" stroke-width="3"></path>
+              <circle cx="50" cy="50" r="13" fill="#818CF8"></circle>
+              <ellipse cx="30" cy="38" rx="6" ry="3.5" fill="#FB923C"></ellipse>
+              <ellipse cx="70" cy="62" rx="6" ry="3.5" fill="#FB923C"></ellipse>
+              <line x1="66" y1="30" x2="74" y2="30" stroke="#4CD7F6" stroke-width="2.5"></line>
+              <line x1="70" y1="26" x2="70" y2="34" stroke="#4CD7F6" stroke-width="2.5"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-secondary">Tế bào Động vật</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Hình dạng linh hoạt không có thành tế bào, có trung thể tham gia phân bào và dự trữ glycogen.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="w-full overflow-x-auto">
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="rounded-md glass-panel border border-dark-outline-variant overflow-hidden">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead class="bg-dark-surface-container-high border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Tiêu chí so sánh</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-primary">Tế bào Thực vật</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-secondary">Tế bào Động vật</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant/50">
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Hình dạng</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface">Khối đa giác tương đối cố định</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Linh hoạt, thay đổi tùy chức năng (cầu, thoi, sao...)</td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Thành tế bào</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-primary">Có (cấu tạo chủ yếu từ Cellulose)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Không có</td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Lục lạp</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-primary">Có (thực hiện quang hợp tự dưỡng)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Không có (sống dị dưỡng)</td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Không bào</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-primary">1 không bào trung tâm rất lớn (chiếm tới 70-90% thể tích)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Không có hoặc rất nhỏ, tạm thời</td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Trung thể (Centrosome)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Không có (ở thực vật bậc cao)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-secondary">Có (hình thành thoi phân bào)</td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-high/40 transition-colors">
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface">Chất dự trữ</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface">Tinh bột (Starch)</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface-variant">Glycogen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="navigateTo(&#39;quiz&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-emerald-brand text-dark-on-primary font-label text-label-lg hover:bg-dark-primary transition-transform duration-state-change hover:scale-105">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Thử sức Trắc nghiệm 10 câu</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: INTERACTIVE QUIZ (#quiz) -->
+    <section id="view-quiz" class="view-section hidden max-w-[900px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Luyện tập Trắc nghiệm Sinh học 10</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+          10 câu hỏi trắc nghiệm bám sát kiến thức Tế bào Thực vật với giải thích chi tiết ngay sau khi chọn đáp án.
+        </p>
+      </div>
+
+      <!-- Quiz Progress Bar -->
+      <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="quiz-progress-label" class="font-label text-label-sm text-dark-secondary tabular-nums">CÂU 1 / 10</span>
+          <span id="quiz-score-label" class="font-label text-label-sm text-dark-primary tabular-nums">ĐIỂM: 0</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-dark-surface-container-highest overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-emerald-brand transition-all duration-surface-enter" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="quiz-card" class="glass-panel rounded-xl border border-emerald-brand/25 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Quiz Result Summary (hidden until finished) -->
+      <div id="quiz-result" class="hidden glass-panel rounded-xl border border-cyan-brand/40 p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="border-t border-dark-outline-variant/60 bg-dark-surface-container-lowest mt-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <i data-lucide="atom" class="w-5 h-5 text-dark-primary" aria-hidden="true"></i>
+          <span class="font-headline text-title-md text-dark-on-surface">BioCell 3D</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Học liệu tương tác chuẩn Sinh học 10 (Chương trình GDPT mới).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="#home" onclick="navigateTo(&#39;home&#39;); return false;" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Mô hình 3D</a>
+        <a href="#organelles" onclick="navigateTo(&#39;organelles&#39;); return false;" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Thư viện</a>
+        <a href="#compare" onclick="navigateTo(&#39;compare&#39;); return false;" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">So sánh</a>
+        <a href="#quiz" onclick="navigateTo(&#39;quiz&#39;); return false;" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Trắc nghiệm</a>
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: &#39;smooth&#39; })" aria-label="Cuộn lên đầu trang" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-cyan-brand font-label text-label-sm transition-colors">
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Lên đầu trang</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. STRUCTURED JSON DATA: 10 ORGANELLES & 10 GRADE 10 BIOLOGY QUIZ ITEMS
+    // =========================================================================
+    const ORGANELLES_DATA = [
+      {
+        id: 'cell-wall',
+        nameVi: 'Thành tế bào',
+        nameEn: 'Cell Wall',
+        phonetic: '/sel wɔːl/',
+        badge: 'Cấu trúc bảo vệ — Đặc trưng Thực vật',
+        categories: ['plant'],
+        colorHex: 0x10B981,
+        shortDesc: 'Lớp vỏ cứng bên ngoài màng sinh chất, cấu tạo từ sợi cellulose giúp định hình khối đa giác.',
+        structure: [
+          'Nằm ngoài cùng bao bọc lấy màng sinh chất của tế bào thực vật.',
+          'Cấu tạo chủ yếu từ các bó sợi polysaccharide bền chắc là Cellulose.',
+          'Có các cầu sinh chất (plasmodesmata) xuyên qua giúp trao đổi thông tin giữa các tế bào.'
+        ],
+        coreFunction: 'Quy định hình dạng cố định của tế bào thực vật, bảo vệ tế bào khỏi tác nhân cơ học và ngăn tế bào bị vỡ khi hút nhiều nước (áp suất trương).',
+        memoryTip: 'Hãy tưởng tượng Thành tế bào như bộ khung bê tông và tường gạch của ngôi nhà: giữ dáng đứng vững chắc cho cây xanh mà không cần xương.',
+        realWorld: 'Chất xơ (cellulose) trong rau xanh chính là thành tế bào thực vật — giúp hỗ trợ tiêu hóa rất tốt cho cơ thể người.',
+        explodedOffset: [0, 0, -2.2],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><polygon points="32,6 54,18 54,46 32,58 10,46 10,18" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="3.5"/><polygon points="32,14 47,22 47,42 32,50 17,42 17,22" fill="none" stroke="#4EDEA3" stroke-width="1.5" stroke-dasharray="3 2"/></svg>'
+      },
+      {
+        id: 'plasma-membrane',
+        nameVi: 'Màng sinh chất',
+        nameEn: 'Plasma Membrane',
+        phonetic: '/ˈplæz.mə ˈmem.breɪn/',
+        badge: 'Lớp kép Phospholipid — Màng đơn',
+        categories: ['single-none'],
+        colorHex: 0x06B6D4,
+        shortDesc: 'Cấu trúc khảm động gồm lớp kép phospholipid và protein, kiểm soát ra vào có chọn lọc.',
+        structure: [
+          'Nằm sát bên trong thành tế bào, cấu tạo theo mô hình khảm động.',
+          'Khung chính là lớp kép phospholipid (đầu ưa nước quay ra ngoài, đuôi kị nước quay vào trong).',
+          'Chứa các phân tử protein xuyên màng, protein bám màng và glycoprotein làm thụ thể.'
+        ],
+        coreFunction: 'Thực hiện trao đổi chất có chọn lọc (bán thấm) với môi trường, tiếp nhận và truyền đạt thông tin nhờ các thụ thể bề mặt.',
+        memoryTip: 'Màng sinh chất giống như "cổng an ninh thông minh": chỉ cho phép các chất cần thiết đi qua và nhận diện tín hiệu từ bên ngoài.',
+        realWorld: 'Khi muối dưa cải, nước muối ưu trương làm nước thoát ra qua màng sinh chất gây co nguyên sinh, khiến rau cải giòn và thấm vị.',
+        explodedOffset: [0, -1.6, 0],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="8" y="18" width="48" height="28" rx="14" fill="rgba(6,182,212,0.18)" stroke="#06B6D4" stroke-width="2.5"/><circle cx="20" cy="24" r="3" fill="#4CD7F6"/><circle cx="32" cy="24" r="3" fill="#4CD7F6"/><circle cx="44" cy="24" r="3" fill="#4CD7F6"/><circle cx="20" cy="40" r="3" fill="#4CD7F6"/><circle cx="32" cy="40" r="3" fill="#4CD7F6"/><circle cx="44" cy="40" r="3" fill="#4CD7F6"/></svg>'
+      },
+      {
+        id: 'cytoplasm',
+        nameVi: 'Tế bào chất',
+        nameEn: 'Cytoplasm',
+        phonetic: '/ˈsaɪ.tə.plæz.əm/',
+        badge: 'Môi trường nội bào — Chất nền',
+        categories: ['single-none'],
+        colorHex: 0x14B8A6,
+        shortDesc: 'Vùng nằm giữa màng sinh chất và nhân, gồm bào tương dạng keo và hệ thống khung xương tế bào.',
+        structure: [
+          'Gồm bào tương (dịch keo chứa nước, ion, enzyme, chất hữu cơ) và các bào quan.',
+          'Chứa hệ thống khung xương tế bào (vi ống, vi sợi, sợi trung gian) nâng đỡ cấu trúc.',
+          'Luôn chuyển động dòng (dòng tế bào chất) giúp phân phối đều chất dinh dưỡng.'
+        ],
+        coreFunction: 'Là môi trường diễn ra hầu hết các phản ứng trao đổi chất (như đường phân) và là giá đỡ giúp các bào quan phân bố hợp lý.',
+        memoryTip: 'Tế bào chất như "sân khấu chứa đầy dung dịch sống" nơi mọi bào quan hoạt động và tương tác nhịp nhàng với nhau.',
+        realWorld: 'Quan sát lá rong đuôi chó dưới kính hiển vi sẽ thấy dòng tế bào chất chảy tuần hoàn kéo theo các hạt lục lạp di chuyển.',
+        explodedOffset: [0, -2.2, 0],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="22" fill="rgba(20,184,166,0.15)" stroke="#14B8A6" stroke-width="2"/><path d="M18 30 Q28 20 40 30 T50 38" fill="none" stroke="#4EDEA3" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="40" r="2.5" fill="#4CD7F6"/><circle cx="42" cy="24" r="2" fill="#4EDEA3"/></svg>'
+      },
+      {
+        id: 'nucleus',
+        nameVi: 'Nhân tế bào',
+        nameEn: 'Nucleus',
+        phonetic: '/ˈnjuː.kli.əs/',
+        badge: 'Bào quan có màng kép — Trung tâm điều khiển',
+        categories: ['double'],
+        colorHex: 0x818CF8,
+        shortDesc: 'Trung tâm lưu giữ vật chất di truyền ADN và điều phối mọi hoạt động sống của tế bào.',
+        structure: [
+          'Được bao bọc bởi màng nhân kép, trên màng có nhiều lỗ nhân để trao đổi RNA và protein.',
+          'Bên trong chứa chất nhiễm sắc (DNA liên kết protein histone) mang thông tin di truyền.',
+          'Có một hoặc vài nhân con (hạch nhân) đậm màu — nơi tổng hợp rRNA tạo ribosome.'
+        ],
+        coreFunction: 'Lưu giữ, bảo quản và truyền đạt thông tin di truyền; điều khiển quá trình tổng hợp protein và sự phân chia của tế bào.',
+        memoryTip: 'Nhân tế bào là "Bộ não / Thư viện trung tâm" nắm giữ bản thiết kế DNA của toàn bộ cơ thể thực vật.',
+        realWorld: 'Kỹ thuật nhân bản vô tính hoặc nuôi cấy mô thực vật đều dựa trên nguyên lý bộ gen trong nhân của một tế bào có thể phát triển thành cây hoàn chỉnh.',
+        explodedOffset: [2.2, 1.4, 1.5],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="20" fill="rgba(129,140,248,0.22)" stroke="#818CF8" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="#A5B4FC" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="34" cy="30" r="7" fill="#6366F1"/></svg>'
+      },
+      {
+        id: 'vacuole',
+        nameVi: 'Không bào trung tâm',
+        nameEn: 'Central Vacuole',
+        phonetic: '/ˈsen.trəl ˈvæk.ju.oʊl/',
+        badge: 'Màng đơn — Đặc trưng Thực vật',
+        categories: ['plant', 'single-none'],
+        colorHex: 0x38BDF8,
+        shortDesc: 'Túi dịch khổng lồ chiếm tới 70–90% thể tích tế bào thực vật trưởng thành.',
+        structure: [
+          'Được bao bọc bởi một lớp màng đơn gọi là màng không bào (tonoplast).',
+          'Bên trong chứa dịch tế bào gồm nước, ion khoáng, đường, sắc tố (anthocyanin) và chất dự trữ.',
+          'Ở tế bào thực vật trưởng thành, các không bào nhỏ hợp nhất thành một không bào trung tâm lớn.'
+        ],
+        coreFunction: 'Điều hòa áp suất thẩm thấu, duy trì sức trương giúp cây đứng thẳng; dự trữ nước, chất dinh dưỡng và sắc tố tạo màu hoa quả.',
+        memoryTip: 'Không bào giống như "bể chứa nước áp suất cao" — khi đầy nước cây tươi tỉnh, khi thiếu nước cây héo rũ.',
+        realWorld: 'Màu đỏ tím của hoa dâm bụt, bắp cải tím hay củ dền đến từ sắc tố anthocyanin hòa tan trong dịch không bào.',
+        explodedOffset: [-2.4, 1.2, 1.2],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 24 C16 14 48 12 48 28 C48 46 38 52 24 50 C14 48 16 34 16 24 Z" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2.5"/><path d="M24 24 Q30 20 36 24" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/></svg>'
+      },
+      {
+        id: 'chloroplast',
+        nameVi: 'Lục lạp',
+        nameEn: 'Chloroplast',
+        phonetic: '/ˈklɔːr.ə.plæst/',
+        badge: 'Màng kép — Đặc trưng Thực vật',
+        categories: ['plant', 'double'],
+        colorHex: 0x22C55E,
+        shortDesc: 'Nhà máy quang hợp màu xanh lục chứa hệ sắc tố diệp lục và các hạt grana xếp chồng.',
+        structure: [
+          'Có lớp màng kép trơn nhẵn bao bọc bên ngoài, không gấp nếp.',
+          'Bên trong chứa chất nền stroma (có DNA vòng và ribosome 70S) cùng hệ thống túi thylakoid.',
+          'Các túi thylakoid xếp chồng lên nhau tạo thành cấu trúc hạt grana chứa sắc tố diệp lục.'
+        ],
+        coreFunction: 'Hấp thụ năng lượng ánh sáng mặt trời để thực hiện quá trình quang hợp, chuyển hóa CO₂ và nước thành chất hữu cơ (glucose) và O₂.',
+        memoryTip: 'Lục lạp là "Pin năng lượng mặt trời xanh": hạt Grana bắt ánh sáng, chất nền Stroma tổng hợp đường.',
+        realWorld: 'Lá cây có màu xanh vì diệp lục hấp thụ mạnh ánh sáng đỏ và xanh tím, phản xạ lại ánh sáng màu xanh lục.',
+        explodedOffset: [2.6, -0.6, -1.5],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="32" cy="32" rx="24" ry="15" fill="rgba(34,197,94,0.22)" stroke="#22C55E" stroke-width="2.5"/><rect x="18" y="25" width="8" height="14" rx="2" fill="#10B981"/><rect x="28" y="23" width="8" height="18" rx="2" fill="#10B981"/><rect x="38" y="26" width="8" height="12" rx="2" fill="#10B981"/></svg>'
+      },
+      {
+        id: 'mitochondria',
+        nameVi: 'Ti thể',
+        nameEn: 'Mitochondrion',
+        phonetic: '/ˌmaɪ.təˈkɒn.dri.ən/',
+        badge: 'Bào quan có màng kép — Trạm năng lượng',
+        categories: ['double'],
+        colorHex: 0xFB923C,
+        shortDesc: 'Bào quan thực hiện hô hấp tế bào, tạo ra nguồn năng lượng ATP cho mọi hoạt động sống.',
+        structure: [
+          'Gồm 2 lớp màng: màng ngoài trơn nhẵn, màng trong gấp nếp sâu tạo thành các mào (cristae).',
+          'Trên các mào chứa hệ enzyme chuỗi chuyền electron hô hấp.',
+          'Chất nền (matrix) bên trong chứa enzyme chu trình Krebs, DNA vòng và ribosome 70S.'
+        ],
+        coreFunction: 'Thực hiện hô hấp tế bào, phân giải chất hữu cơ để tổng hợp phân tử ATP — đồng tiền năng lượng cung cấp cho tế bào.',
+        memoryTip: 'Ti thể là "Nhà máy điện ATP": màng trong gấp nếp càng nhiều thì diện tích sản xuất điện càng lớn.',
+        realWorld: 'Tế bào đỉnh sinh trưởng của rễ và chồi non cần rất nhiều năng lượng để phân chia nên chứa mật độ ti thể cực kỳ dày đặc.',
+        explodedOffset: [-2.2, -0.8, -1.6],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="32" cy="32" rx="23" ry="13" fill="rgba(251,146,60,0.2)" stroke="#FB923C" stroke-width="2.5"/><path d="M15 32 Q20 24 25 32 T35 32 T45 32 T50 32" fill="none" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      },
+      {
+        id: 'er',
+        nameVi: 'Lưới nội chất',
+        nameEn: 'Endoplasmic Reticulum',
+        phonetic: '/ˌen.doʊˈplæz.mɪk rɪˈtɪk.jə.ləm/',
+        badge: 'Màng đơn — Hệ thống tổng hợp',
+        categories: ['single-none'],
+        colorHex: 0xA78BFA,
+        shortDesc: 'Mạng lưới túi dẹt và ống thông với màng nhân, chia thành lưới nội chất hạt và trơn.',
+        structure: [
+          'Hệ thống màng đơn gấp nếp nối liền trực tiếp với lớp màng ngoài của nhân tế bào.',
+          'Lưới nội chất hạt: bề mặt đính nhiều hạt ribosome, chuyên tổng hợp protein.',
+          'Lưới nội chất trơn: không có ribosome, chứa enzyme tổng hợp lipid và khử độc.'
+        ],
+        coreFunction: 'Tổng hợp protein (lưới hạt), tổng hợp lipid, chuyển hóa đường và khử độc (lưới trơn), sau đó vận chuyển sản phẩm tới bộ máy Golgi.',
+        memoryTip: 'Lưới nội chất giống "dây chuyền sản xuất ngay sát phòng giám đốc (nhân)": có hạt thì làm Protein, trơn thì làm Lipid.',
+        realWorld: 'Tế bào hạt đậu nành hoặc hạt lạc dự trữ nhiều dầu thực vật và protein nên có hệ thống lưới nội chất rất phát triển.',
+        explodedOffset: [2.0, 2.0, -0.5],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 22 C24 14 40 14 50 22 M12 32 C24 24 40 24 52 32 M16 42 C26 34 38 34 48 42" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="2" fill="#E9D5FF"/><circle cx="38" cy="28" r="2" fill="#E9D5FF"/><circle cx="28" cy="37" r="2" fill="#E9D5FF"/></svg>'
+      },
+      {
+        id: 'golgi',
+        nameVi: 'Bộ máy Golgi',
+        nameEn: 'Golgi Apparatus',
+        phonetic: '/ˈɡɒl.dʒi ˌæp.əˈreɪ.təs/',
+        badge: 'Màng đơn — Đóng gói & Phân phối',
+        categories: ['single-none'],
+        colorHex: 0xF472B6,
+        shortDesc: 'Chồng túi màng dẹt tách biệt nhau, tiếp nhận, chế biến và đóng gói sản phẩm vào túi tiết.',
+        structure: [
+          'Gồm một chồng các túi màng dẹt (cisternae) xếp song song nhưng tách rời nhau.',
+          'Có hai mặt phân cực: mặt nhập (cis) nhận túi từ lưới nội chất, mặt xuất (trans) phóng thích túi tiết.',
+          'Tạo ra nhiều túi tiết nhỏ vận chuyển sản phẩm đến màng sinh chất hoặc thành tế bào.'
+        ],
+        coreFunction: 'Sửa đổi, phân loại, đóng gói protein và lipid; ở thực vật còn tổng hợp polysaccharide cấu tạo nên thành tế bào mới.',
+        memoryTip: 'Bộ máy Golgi là "Bưu điện / Kho vận chuyển": nhận hàng thô từ lưới nội chất, dán nhãn, đóng hộp và giao đi đúng địa chỉ.',
+        realWorld: 'Khi tế bào thực vật phân chia tạo vách ngăn (phiến giữa), bộ máy Golgi gửi hàng loạt túi tiết chứa pectin tới vùng xích đạo.',
+        explodedOffset: [-1.5, 2.2, 1.8],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 20 Q32 26 48 20" fill="none" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/><path d="M14 32 Q32 38 50 32" fill="none" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/><path d="M18 44 Q32 50 46 44" fill="none" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="40" r="3" fill="#FBCFE8"/></svg>'
+      },
+      {
+        id: 'ribosome',
+        nameVi: 'Ribosome',
+        nameEn: 'Ribosome',
+        phonetic: '/ˈraɪ.bə.soʊm/',
+        badge: 'Không có màng bao — Tổng hợp Protein',
+        categories: ['single-none'],
+        colorHex: 0xFACC15,
+        shortDesc: 'Bào quan nhỏ bé không có màng bao, cấu tạo từ rRNA và protein, chuyên dịch mã tạo protein.',
+        structure: [
+          'Không có màng bao bọc, gồm hai tiểu phần: tiểu phần lớn và tiểu phần nhỏ.',
+          'Cấu tạo từ RNA ribosome (rRNA) liên kết với các phân tử protein.',
+          'Phân bố tự do trong tế bào chất, bám trên lưới nội chất hạt, hoặc có trong lục lạp và ti thể.'
+        ],
+        coreFunction: 'Đọc trình tự mã di truyền trên mRNA để lắp ghép các amino acid thành chuỗi polypeptide, thực hiện tổng hợp protein cho tế bào.',
+        memoryTip: 'Ribosome giống như "Máy in 3D phân tử": đọc bản thiết kế mRNA và in ra từng chuỗi protein hoàn chỉnh.',
+        realWorld: 'Nhờ ribosome hoạt động mạnh mẽ mà cây non có thể tạo ra lượng lớn enzyme và protein cấu trúc để tăng trưởng nhanh.',
+        explodedOffset: [1.5, -1.8, 2.0],
+        svgIcon: '<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="24" cy="24" r="5" fill="#FACC15"/><circle cx="40" cy="22" r="4" fill="#FDE047"/><circle cx="32" cy="36" r="5.5" fill="#FACC15"/><circle cx="20" cy="44" r="3.5" fill="#FDE047"/><circle cx="44" cy="42" r="4.5" fill="#FACC15"/></svg>'
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        question: 'Những cấu trúc nào sau đây là đặc trưng chỉ có ở tế bào thực vật mà không có ở tế bào động vật?',
+        options: [
+          'Thành tế bào, lục lạp và không bào trung tâm lớn',
+          'Nhân tế bào, ti thể và bộ máy Golgi',
+          'Ribosome, màng sinh chất và lưới nội chất',
+          'Trung thể, lysosome và chất dự trữ glycogen'
+        ],
+        correctIndex: 0,
+        explanation: 'Tế bào thực vật có thành tế bào bằng cellulose, lục lạp để quang hợp và không bào trung tâm lớn; tế bào động vật không có 3 đặc điểm này.'
+      },
+      {
+        question: 'Thành tế bào thực vật được cấu tạo chủ yếu từ hợp chất hữu cơ nào?',
+        options: [
+          'Chitin',
+          'Cellulose',
+          'Peptidoglycan',
+          'Phospholipid'
+        ],
+        correctIndex: 1,
+        explanation: 'Thành tế bào thực vật cấu tạo chủ yếu từ các sợi cellulose bền chắc, giúp quy định hình dạng và bảo vệ tế bào.'
+      },
+      {
+        question: 'Bào quan nào được ví như "trạm năng lượng" cung cấp ATP cho tế bào thông qua quá trình hô hấp?',
+        options: [
+          'Lục lạp',
+          'Bộ máy Golgi',
+          'Ti thể',
+          'Không bào'
+        ],
+        correctIndex: 2,
+        explanation: 'Ti thể thực hiện hô hấp tế bào, phân giải chất hữu cơ để tổng hợp ATP cung cấp năng lượng cho mọi hoạt động sống.'
+      },
+      {
+        question: 'Cấu trúc xếp chồng giống đồng xu bên trong lục lạp chứa sắc tố diệp lục được gọi là gì?',
+        options: [
+          'Mào (Cristae)',
+          'Hạt Grana (gồm các túi Thylakoid)',
+          'Nhân con (Hạch nhân)',
+          'Cầu sinh chất'
+        ],
+        correctIndex: 1,
+        explanation: 'Bên trong lục lạp có các túi thylakoid xếp chồng lên nhau tạo thành hạt grana, nơi diễn ra pha sáng quang hợp.'
+      },
+      {
+        question: 'Bào quan nào sau đây KHÔNG có màng bao bọc?',
+        options: [
+          'Không bào',
+          'Lưới nội chất',
+          'Ribosome',
+          'Nhân tế bào'
+        ],
+        correctIndex: 2,
+        explanation: 'Ribosome là bào quan không có màng bao, cấu tạo từ rRNA và protein, chuyên tổng hợp protein.'
+      },
+      {
+        question: 'Chức năng chính của Bộ máy Golgi trong tế bào nhân thực là gì?',
+        options: [
+          'Lưu giữ thông tin di truyền DNA',
+          'Chế biến, đóng gói và phân phối sản phẩm vào các túi tiết',
+          'Hấp thụ ánh sáng mặt trời để tổng hợp glucose',
+          'Thực hiện quá trình đường phân tạo năng lượng'
+        ],
+        correctIndex: 1,
+        explanation: 'Bộ máy Golgi tiếp nhận protein và lipid từ lưới nội chất, sửa đổi, đóng gói vào túi tiết rồi vận chuyển đến nơi cần thiết.'
+      },
+      {
+        question: 'Vì sao khi cây thiếu nước, lá cây thường bị héo rũ?',
+        options: [
+          'Do nhân tế bào ngừng nhân đôi',
+          'Do không bào trung tâm mất nước làm giảm sức trương của tế bào',
+          'Do ribosome tách khỏi lưới nội chất hạt',
+          'Do màng sinh chất bị hòa tan hoàn toàn'
+        ],
+        correctIndex: 1,
+        explanation: 'Không bào trung tâm chứa lượng nước lớn tạo áp suất trương ép lên thành tế bào; khi mất nước, sức trương giảm khiến mô lá mềm và héo.'
+      },
+      {
+        question: 'Cặp bào quan nào đều có cấu tạo màng kép và chứa DNA vòng riêng bên trong?',
+        options: [
+          'Lục lạp và Ti thể',
+          'Không bào và Bộ máy Golgi',
+          'Lưới nội chất và Ribosome',
+          'Màng sinh chất và Thành tế bào'
+        ],
+        correctIndex: 0,
+        explanation: 'Cả ti thể và lục lạp đều có màng kép, DNA dạng vòng và ribosome 70S riêng, giúp chúng có khả năng tự nhân đôi độc lập tương đối.'
+      },
+      {
+        question: 'Lưới nội chất hạt có chức năng nổi bật nhất là gì?',
+        options: [
+          'Tổng hợp lipid và khử độc cho tế bào',
+          'Tổng hợp protein nhờ các hạt ribosome đính trên bề mặt',
+          'Tạo sắc tố màu cho cánh hoa',
+          'Điều hòa áp suất thẩm thấu'
+        ],
+        correctIndex: 1,
+        explanation: 'Trên màng lưới nội chất hạt có đính nhiều ribosome thực hiện tổng hợp các loại protein tiết và protein màng.'
+      },
+      {
+        question: 'Ở tế bào thực vật, chất dự trữ năng lượng phổ biến nhất là gì?',
+        options: [
+          'Glycogen',
+          'Tinh bột (Starch)',
+          'Chitin',
+          'Keratin'
+        ],
+        correctIndex: 1,
+        explanation: 'Thực vật dự trữ năng lượng dưới dạng tinh bột, còn động vật và nấm dự trữ dưới dạng glycogen.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. SPA ROUTER & NAVIGATION STATE
+    // =========================================================================
+    let currentRoute = 'home';
+    let currentDetailId = 'chloroplast';
+    let activeOrganelleFilter = 'all';
+
+    function navigateTo(route, detailId) {
+      currentRoute = route;
+      if (detailId) currentDetailId = detailId;
+
+      try {
+        window.location.hash = route === 'detail' ? `detail?id=${currentDetailId}` : route;
+      } catch (e) {}
+
+      const views = ['home', 'organelles', 'detail', 'compare', 'quiz'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (!el) return;
+        if (v === route) {
+          el.classList.remove('hidden');
+          // Re-trigger animation
+          el.classList.remove('view-section');
+          void el.offsetWidth;
+          el.classList.add('view-section');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Update active nav link styling
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const target = link.getAttribute('data-nav');
+        const isActive = target === route || (route === 'detail' && target === 'organelles');
+        if (isActive) {
+          link.classList.add('bg-emerald-brand/15', 'text-dark-primary', 'border', 'border-emerald-brand/40');
+          link.classList.remove('text-dark-on-surface-variant', 'hover:text-dark-on-surface');
+        } else {
+          link.classList.remove('bg-emerald-brand/15', 'text-dark-primary', 'border', 'border-emerald-brand/40');
+          link.classList.add('text-dark-on-surface-variant', 'hover:text-dark-on-surface');
+        }
+      });
+
+      document.querySelectorAll('.nav-link-mobile').forEach(link => {
+        const target = link.getAttribute('data-nav');
+        const isActive = target === route || (route === 'detail' && target === 'organelles');
+        if (isActive) {
+          link.classList.add('bg-emerald-brand/15', 'text-dark-primary');
+          link.classList.remove('text-dark-on-surface-variant');
+        } else {
+          link.classList.remove('bg-emerald-brand/15', 'text-dark-primary');
+          link.classList.add('text-dark-on-surface-variant');
+        }
+      });
+
+      if (route === 'home') {
+        setTimeout(() => handleMainResize(), 50);
+      } else if (route === 'organelles') {
+        renderOrganelleGrid();
+      } else if (route === 'detail') {
+        renderOrganelleDetail(currentDetailId);
+      } else if (route === 'quiz') {
+        if (!quizInitialized) initQuiz();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function parseHash() {
+      let hash = '';
+      try { hash = window.location.hash || '#home'; } catch (e) { hash = '#home'; }
+      if (hash.startsWith('#detail')) {
+        const match = hash.match(/id=([^&]+)/);
+        const id = match ? match[1] : 'chloroplast';
+        navigateTo('detail', id);
+      } else if (hash === '#organelles') {
+        navigateTo('organelles');
+      } else if (hash === '#compare') {
+        navigateTo('compare');
+      } else if (hash === '#quiz') {
+        navigateTo('quiz');
+      } else {
+        navigateTo('home');
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      const show = typeof forceState === 'boolean' ? forceState : isHidden;
+      menu.classList.toggle('hidden', !show);
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    }
+
+    function scrollToViewport() {
+      const stage = document.getElementById('viewport-stage');
+      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // =========================================================================
+    // 3. THREE.JS MAIN PLANT CELL 3D SCENE
+    // =========================================================================
+    let mainScene, mainCamera, mainRenderer, mainControls;
+    let organelleGroups = {}; // map id -> THREE.Group
+    let interactiveMeshes = []; // for raycasting
+    let isExploded = false;
+    let isPlantHighlighted = false;
+    let hoveredOrganelleId = null;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    function initMain3D() {
+      const container = document.getElementById('canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 800;
+      const height = container.clientHeight || 540;
+
+      mainScene = new THREE.Scene();
+
+      mainCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      mainCamera.position.set(0, 6.2, 8.8);
+
+      mainRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      mainRenderer.setSize(width, height);
+      mainRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(mainRenderer.domElement);
+
+      if (THREE.OrbitControls) {
+        mainControls = new THREE.OrbitControls(mainCamera, mainRenderer.domElement);
+        mainControls.enableDamping = true;
+        mainControls.dampingFactor = 0.06;
+        mainControls.minDistance = 4.5;
+        mainControls.maxDistance = 16;
+        mainControls.autoRotate = true;
+        mainControls.autoRotateSpeed = 0.55;
+      }
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xcfe8ff, 0.75);
+      mainScene.add(ambient);
+
+      const dirLight1 = new THREE.DirectionalLight(0x10B981, 1.1);
+      dirLight1.position.set(6, 10, 6);
+      mainScene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x06B6D4, 0.9);
+      dirLight2.position.set(-6, 5, -6);
+      mainScene.add(dirLight2);
+
+      const pointLight = new THREE.PointLight(0xffffff, 0.7, 25);
+      pointLight.position.set(0, 4, 3);
+      mainScene.add(pointLight);
+
+      buildPlantCellModel();
+      setup3DRaycaster(container);
+      animateMain3D();
+    }
+
+    function registerOrganelleMesh(group, id) {
+      group.userData.organelleId = id;
+      group.userData.basePos = group.position.clone();
+      const data = ORGANELLES_DATA.find(o => o.id === id);
+      group.userData.explodedOffset = data ? new THREE.Vector3(...data.explodedOffset) : new THREE.Vector3();
+      group.traverse(child => {
+        if (child.isMesh) {
+          child.userData.organelleId = id;
+          if (child.material && child.material.emissive) {
+            child.userData.baseEmissive = child.material.emissive.clone();
+          }
+          child.userData.baseOpacity = child.material ? child.material.opacity : 1;
+          interactiveMeshes.push(child);
+        }
+      });
+      organelleGroups[id] = group;
+      mainScene.add(group);
+    }
+
+    function buildPlantCellModel() {
+      // Helper to create a 6-sided polygonal ring/wall with a front cutaway lip
+      function createHexWallGroup(rOuter, rInner, fullHeight, lipHeight, colorHex, emissiveHex, opacityVal, addPores) {
+        const grp = new THREE.Group();
+        const mat = new THREE.MeshPhongMaterial({
+          color: colorHex,
+          emissive: emissiveHex,
+          transparent: true,
+          opacity: opacityVal,
+          shininess: 65
+        });
+
+        // Solid hexagonal bottom base
+        const baseGeo = new THREE.CylinderGeometry(rOuter, rOuter, 0.2, 6);
+        const baseMesh = new THREE.Mesh(baseGeo, mat.clone());
+        baseMesh.position.y = -fullHeight / 2 - 0.08;
+        grp.add(baseMesh);
+
+        // 6 thick wall segments around the hexagon (face normals at (i + 0.5) * PI / 3 match CylinderGeometry(..., 6))
+        const thickness = rOuter - rInner;
+        const apothem = ((rOuter + rInner) / 2) * Math.cos(Math.PI / 6);
+        const sideLen = rOuter;
+
+        for (let i = 0; i < 6; i++) {
+          const angle = ((i + 0.5) * Math.PI) / 3;
+          // Front-facing segments (i === 0 or i === 5) become a lower cutaway lip so the interior is clearly visible without looking broken
+          const isFrontCutaway = (i === 0 || i === 5);
+          const segH = isFrontCutaway ? lipHeight : fullHeight;
+          const segY = isFrontCutaway ? (-fullHeight / 2 + lipHeight / 2) : 0;
+
+          const segGeo = new THREE.BoxGeometry(sideLen, segH, thickness);
+          const segMesh = new THREE.Mesh(segGeo, mat.clone());
+          segMesh.position.set(
+            Math.sin(angle) * apothem,
+            segY,
+            Math.cos(angle) * apothem
+          );
+          segMesh.rotation.y = angle;
+          grp.add(segMesh);
+
+          // Plasmodesmata pores on full-height outer cell wall segments
+          if (addPores && !isFrontCutaway) {
+            const poreMat = new THREE.MeshPhongMaterial({ color: 0x4EDEA3, emissive: 0x10B981 });
+            [-0.4, 0.4].forEach(offsetX => {
+              const pore = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, thickness + 0.04, 8), poreMat);
+              pore.rotation.x = Math.PI / 2;
+              pore.position.set(offsetX, 0.1, 0);
+              segMesh.add(pore);
+            });
+          }
+        }
+
+        // Crisp wireframe outline on the base + full hexagon
+        const wire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.CylinderGeometry(rOuter + 0.02, rOuter + 0.02, 0.22, 6)),
+          new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.7 })
+        );
+        wire.position.y = -fullHeight / 2 - 0.08;
+        grp.add(wire);
+
+        return grp;
+      }
+
+      // 1. Cell Wall (Complete thick hexagonal prism with front cutaway lip)
+      const wallGroup = createHexWallGroup(3.65, 3.30, 1.65, 0.48, 0x10B981, 0x032B1E, 0.62, true);
+      registerOrganelleMesh(wallGroup, 'cell-wall');
+
+      // 2. Plasma Membrane (Snug inner hexagonal layer)
+      const memGroup = createHexWallGroup(3.26, 3.10, 1.50, 0.42, 0x06B6D4, 0x02242C, 0.46, false);
+      memGroup.position.y = 0.04;
+      registerOrganelleMesh(memGroup, 'plasma-membrane');
+
+      // 3. Cytoplasm (Base translucent disc)
+      const cytoGroup = new THREE.Group();
+      const cytoGeo = new THREE.CylinderGeometry(3.12, 3.12, 0.35, 6);
+      const cytoMat = new THREE.MeshPhongMaterial({
+        color: 0x0F766E,
+        emissive: 0x042F2E,
+        transparent: true,
+        opacity: 0.42
+      });
+      const cytoMesh = new THREE.Mesh(cytoGeo, cytoMat);
+      cytoMesh.position.y = -0.55;
+      cytoGroup.add(cytoMesh);
+      registerOrganelleMesh(cytoGroup, 'cytoplasm');
+
+      // 4. Nucleus (Sphere + Nucleolus)
+      const nucGroup = new THREE.Group();
+      const nucMat = new THREE.MeshPhongMaterial({
+        color: 0x818CF8,
+        emissive: 0x1E1B4B,
+        shininess: 80,
+        transparent: true,
+        opacity: 0.92
+      });
+      const nucMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 28, 28), nucMat);
+      nucGroup.add(nucMesh);
+      const nucleolus = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 18, 18),
+        new THREE.MeshPhongMaterial({ color: 0x4F46E5, emissive: 0x312E81 })
+      );
+      nucleolus.position.set(0.22, 0.15, 0.25);
+      nucGroup.add(nucleolus);
+      nucGroup.position.set(1.35, 0.25, 0.55);
+      registerOrganelleMesh(nucGroup, 'nucleus');
+
+      // 5. Central Vacuole (Large translucent sac)
+      const vacGroup = new THREE.Group();
+      const vacGeo = new THREE.SphereGeometry(1.35, 28, 24);
+      vacGeo.scale(1.15, 0.72, 0.95);
+      const vacMat = new THREE.MeshPhongMaterial({
+        color: 0x38BDF8,
+        emissive: 0x082F49,
+        transparent: true,
+        opacity: 0.68,
+        shininess: 95
+      });
+      vacGroup.add(new THREE.Mesh(vacGeo, vacMat));
+      vacGroup.position.set(-1.05, 0.15, 0.4);
+      registerOrganelleMesh(vacGroup, 'vacuole');
+
+      // 6. Chloroplasts (3 oval green bodies with internal grana stacks)
+      const chloroGroup = new THREE.Group();
+      const chloroPositions = [
+        [1.45, -0.05, -1.35, 0.4],
+        [-1.65, -0.1, -1.3, -0.5],
+        [0.15, 0.0, -2.05, 0.1]
+      ];
+      chloroPositions.forEach(([x, y, z, rotY]) => {
+        const sub = new THREE.Group();
+        const outerGeo = new THREE.SphereGeometry(0.45, 20, 16);
+        outerGeo.scale(1.4, 0.65, 0.85);
+        const outerMat = new THREE.MeshPhongMaterial({
+          color: 0x22C55E,
+          emissive: 0x052E16,
+          transparent: true,
+          opacity: 0.88,
+          shininess: 70
+        });
+        sub.add(new THREE.Mesh(outerGeo, outerMat));
+        // Grana stacks
+        for (let g = -1; g <= 1; g++) {
+          const grana = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.11, 0.11, 0.28, 12),
+            new THREE.MeshPhongMaterial({ color: 0x15803D, emissive: 0x052E16 })
+          );
+          grana.position.set(g * 0.24, 0, 0);
+          sub.add(grana);
+        }
+        sub.position.set(x, y, z);
+        sub.rotation.y = rotY;
+        chloroGroup.add(sub);
+      });
+      registerOrganelleMesh(chloroGroup, 'chloroplast');
+
+      // 7. Mitochondria (2 coral-orange capsule bodies)
+      const mitoGroup = new THREE.Group();
+      const mitoPositions = [
+        [-1.8, -0.1, -0.25, 0.8],
+        [0.4, -0.15, 1.85, -0.3]
+      ];
+      mitoPositions.forEach(([x, y, z, rotY]) => {
+        const geo = new THREE.SphereGeometry(0.38, 18, 14);
+        geo.scale(1.5, 0.7, 0.7);
+        const mat = new THREE.MeshPhongMaterial({
+          color: 0xFB923C,
+          emissive: 0x431407,
+          shininess: 65
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.z = Math.PI / 2;
+        mesh.rotation.y = rotY;
+        mitoGroup.add(mesh);
+      });
+      registerOrganelleMesh(mitoGroup, 'mitochondria');
+
+      // 8. Endoplasmic Reticulum (Folded violet ribbons near Nucleus)
+      const erGroup = new THREE.Group();
+      for (let i = 0; i < 3; i++) {
+        const torus = new THREE.Mesh(
+          new THREE.TorusGeometry(0.95 + i * 0.18, 0.08, 10, 24, Math.PI * 0.9),
+          new THREE.MeshPhongMaterial({ color: 0xA78BFA, emissive: 0x2E1065 })
+        );
+        torus.rotation.x = Math.PI / 2;
+        torus.rotation.z = 0.6 + i * 0.2;
+        torus.position.set(1.2, -0.05 + i * 0.14, 0.45);
+        erGroup.add(torus);
+      }
+      registerOrganelleMesh(erGroup, 'er');
+
+      // 9. Golgi Apparatus (Stacked pink cisternae)
+      const golgiGroup = new THREE.Group();
+      for (let i = 0; i < 4; i++) {
+        const disc = new THREE.Mesh(
+          new THREE.TorusGeometry(0.32 + i * 0.04, 0.07, 10, 20, Math.PI * 0.85),
+          new THREE.MeshPhongMaterial({ color: 0xF472B6, emissive: 0x500724 })
+        );
+        disc.position.set(-0.35, -0.15 + i * 0.13, 1.55);
+        disc.rotation.x = Math.PI / 2.2;
+        golgiGroup.add(disc);
+      }
+      registerOrganelleMesh(golgiGroup, 'golgi');
+
+      // 10. Ribosomes (Cluster of golden spheres)
+      const riboGroup = new THREE.Group();
+      const riboCoords = [
+        [0.3, 0.1, 0.9], [0.55, -0.2, 1.1], [0.85, 0.35, 1.3],
+        [-0.2, -0.25, -0.8], [0.1, 0.15, -1.0], [1.9, -0.15, 1.4],
+        [-0.75, -0.2, 1.9], [0.9, -0.25, -0.5]
+      ];
+      riboCoords.forEach(([x, y, z]) => {
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 12, 12),
+          new THREE.MeshPhongMaterial({ color: 0xFACC15, emissive: 0x422006 })
+        );
+        dot.position.set(x, y, z);
+        riboGroup.add(dot);
+      });
+      registerOrganelleMesh(riboGroup, 'ribosome');
+    }
+
+    function setup3DRaycaster(container) {
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+      const tooltip = document.getElementById('cell-tooltip');
+      const tooltipVi = document.getElementById('tooltip-vi');
+      const tooltipEn = document.getElementById('tooltip-en');
+
+      container.addEventListener('pointerdown', (e) => {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(mouse, mainCamera);
+        const hits = raycaster.intersectObjects(interactiveMeshes, false);
+
+        if (hits.length > 0) {
+          const hitId = hits[0].object.userData.organelleId;
+          setHoveredOrganelle(hitId);
+          container.style.cursor = 'pointer';
+
+          const info = ORGANELLES_DATA.find(o => o.id === hitId);
+          if (info && tooltip) {
+            tooltipVi.textContent = info.nameVi;
+            tooltipEn.textContent = info.nameEn;
+            tooltip.style.left = `${e.clientX + 16}px`;
+            tooltip.style.top = `${e.clientY + 16}px`;
+            tooltip.classList.remove('hidden');
+          }
+        } else {
+          setHoveredOrganelle(null);
+          container.style.cursor = 'grab';
+          if (tooltip) tooltip.classList.add('hidden');
+        }
+      });
+
+      container.addEventListener('pointerleave', () => {
+        setHoveredOrganelle(null);
+        if (tooltip) tooltip.classList.add('hidden');
+      });
+
+      container.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - pointerDownPos.x;
+        const dy = e.clientY - pointerDownPos.y;
+        if (Math.hypot(dx, dy) > 6) return; // Was an orbit drag, not a click
+
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(mouse, mainCamera);
+        const hits = raycaster.intersectObjects(interactiveMeshes, false);
+        if (hits.length > 0) {
+          const hitId = hits[0].object.userData.organelleId;
+          if (tooltip) tooltip.classList.add('hidden');
+          navigateTo('detail', hitId);
+        }
+      });
+    }
+
+    function setHoveredOrganelle(id) {
+      if (hoveredOrganelleId === id) return;
+      hoveredOrganelleId = id;
+      Object.entries(organelleGroups).forEach(([groupId, group]) => {
+        const isTarget = groupId === id;
+        group.traverse(child => {
+          if (child.isMesh && child.material && child.material.emissive && child.userData.baseEmissive) {
+            if (isTarget) {
+              child.material.emissive.setHex(0x10B981);
+              child.material.emissiveIntensity = 0.75;
+            } else {
+              child.material.emissive.copy(child.userData.baseEmissive);
+              child.material.emissiveIntensity = 1.0;
+            }
+          }
+        });
+      });
+    }
+
+    function toggleExplodedView() {
+      isExploded = !isExploded;
+      const btn = document.getElementById('btn-explode');
+      btn.classList.toggle('bg-emerald-brand', isExploded);
+      btn.classList.toggle('text-dark-on-primary', isExploded);
+      btn.classList.toggle('border-emerald-brand', isExploded);
+    }
+
+    function togglePlantHighlight() {
+      isPlantHighlighted = !isPlantHighlighted;
+      const btn = document.getElementById('btn-plant-only');
+      btn.classList.toggle('bg-emerald-brand', isPlantHighlighted);
+      btn.classList.toggle('text-dark-on-primary', isPlantHighlighted);
+      btn.classList.toggle('border-emerald-brand', isPlantHighlighted);
+
+      const plantSpecificIds = ['cell-wall', 'chloroplast', 'vacuole'];
+      Object.entries(organelleGroups).forEach(([id, group]) => {
+        const isPlant = plantSpecificIds.includes(id);
+        group.traverse(child => {
+          if (child.isMesh && child.material) {
+            child.material.transparent = true;
+            if (isPlantHighlighted) {
+              child.material.opacity = isPlant ? Math.max(child.userData.baseOpacity, 0.85) : 0.1;
+            } else {
+              child.material.opacity = child.userData.baseOpacity;
+            }
+          }
+        });
+      });
+    }
+
+    function resetMainCamera() {
+      if (!mainCamera || !mainControls) return;
+      mainCamera.position.set(0, 6.2, 8.8);
+      mainControls.target.set(0, 0, 0);
+      mainControls.update();
+    }
+
+    function animateMain3D() {
+      requestAnimationFrame(animateMain3D);
+      if (currentRoute !== 'home' || !mainRenderer) return;
+
+      // Smoothly interpolate exploded positions
+      Object.values(organelleGroups).forEach(group => {
+        const target = group.userData.basePos.clone();
+        if (isExploded) target.add(group.userData.explodedOffset);
+        group.position.lerp(target, 0.08);
+      });
+
+      if (mainControls) mainControls.update();
+      mainRenderer.render(mainScene, mainCamera);
+    }
+
+    function handleMainResize() {
+      const container = document.getElementById('canvas-container');
+      if (!container || !mainRenderer || !mainCamera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      mainCamera.aspect = w / h;
+      mainCamera.updateProjectionMatrix();
+      mainRenderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', () => {
+      handleMainResize();
+      handleDetailResize();
+    });
+
+    // =========================================================================
+    // 4. QUICK PILLS & ORGANELLE LIBRARY + 3D TILT CARDS
+    // =========================================================================
+    function renderQuickPills() {
+      const container = document.getElementById('quick-organelle-pills');
+      if (!container) return;
+      container.innerHTML = ORGANELLES_DATA.map(o => `
+        <button
+          type="button"
+          onclick="navigateTo('detail', '${o.id}')"
+          class="px-gutter-md py-gutter-xs rounded-full glass-panel border border-dark-outline-variant hover:border-emerald-brand text-dark-on-surface-variant hover:text-dark-primary font-label text-label-sm transition-colors duration-state-change"
+        >
+          ${o.nameVi}
+        </button>
+      `).join('');
+    }
+
+    function setOrganelleFilter(filter) {
+      activeOrganelleFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        const active = tab.getAttribute('data-filter') === filter;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-emerald-brand', active);
+        tab.classList.toggle('text-dark-on-primary', active);
+        tab.classList.toggle('bg-dark-surface-container', !active);
+        tab.classList.toggle('text-dark-on-surface-variant', !active);
+        tab.classList.toggle('border', !active);
+        tab.classList.toggle('border-dark-outline-variant', !active);
+      });
+      renderOrganelleGrid();
+    }
+
+    function renderOrganelleGrid() {
+      const grid = document.getElementById('organelles-grid');
+      if (!grid) return;
+      const query = (document.getElementById('organelle-search')?.value || '').trim().toLowerCase();
+
+      const filtered = ORGANELLES_DATA.filter(o => {
+        const matchesFilter = activeOrganelleFilter === 'all' || o.categories.includes(activeOrganelleFilter);
+        const matchesQuery = !query || o.nameVi.toLowerCase().includes(query) || o.nameEn.toLowerCase().includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-panel rounded-md border border-dark-outline-variant p-gutter-xl text-center">
+            <p class="font-body text-body-lg text-dark-on-surface-variant">Không tìm thấy bào quan phù hợp với từ khóa "${query}".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(o => `
+        <a
+          href="#detail?id=${o.id}"
+          onclick="navigateTo('detail', '${o.id}'); return false;"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="tilt-card group rounded-md glass-panel border border-dark-outline-variant hover:border-emerald-brand p-gutter-lg flex flex-col justify-between gap-gutter-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand"
+        >
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="w-16 h-16 rounded-md bg-dark-surface-container-high border border-dark-outline-variant/60 flex items-center justify-center shrink-0">
+                ${o.svgIcon}
+              </div>
+              ${o.categories.includes('plant')
+                ? `<span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-brand/15 border border-emerald-brand/30 font-label text-label-sm text-dark-primary">Đặc trưng TV</span>`
+                : `<span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-brand/15 border border-cyan-brand/30 font-label text-label-sm text-dark-secondary">Nhân thực</span>`
+              }
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface group-hover:text-dark-primary transition-colors">${o.nameVi}</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">${o.nameEn}</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">${o.shortDesc}</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-dark-primary font-label text-label-sm pt-gutter-sm border-t border-dark-outline-variant/40">
+            <span>Xem chi tiết 3D</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+          </div>
+        </a>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      attachTiltListeners();
+    }
+
+    function attachTiltListeners() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(800px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) scale(1.03)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. ORGANELLE DETAIL PAGE & DEDICATED 3D INSPECTOR
+    // =========================================================================
+    let detailScene, detailCamera, detailRenderer, detailControls, detailMeshGroup;
+
+    function renderOrganelleDetail(id) {
+      const item = ORGANELLES_DATA.find(o => o.id === id) || ORGANELLES_DATA[0];
+      currentDetailId = item.id;
+
+      const contentEl = document.getElementById('detail-content');
+      if (contentEl) {
+        contentEl.innerHTML = `
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-emerald-brand/15 border border-emerald-brand/30 font-label text-label-sm text-dark-primary">
+              ${item.badge}
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">${item.nameVi}</h1>
+            <p class="font-label text-label-sm text-dark-secondary">${item.nameEn} • ${item.phonetic}</p>
+          </div>
+
+          <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface flex items-center gap-gutter-sm">
+              <i data-lucide="layers" class="w-5 h-5 text-dark-secondary" aria-hidden="true"></i>
+              <span>Cấu tạo</span>
+            </h2>
+            <ul class="flex flex-col gap-gutter-sm list-disc pl-gutter-lg font-body text-body-md text-dark-on-surface-variant">
+              ${item.structure.map(line => `<li>${line}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="rounded-md glass-panel border border-emerald-brand/35 p-gutter-lg flex flex-col gap-gutter-sm"
+          >
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary flex items-center gap-gutter-sm">
+              <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+              <span>Chức năng cốt lõi</span>
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">${item.coreFunction}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="glass-panel rounded-md border border-cyan-brand/25 p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-secondary flex items-center gap-gutter-xs">
+                <i data-lucide="lightbulb" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Mẹo ghi nhớ nhanh</span>
+              </h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">${item.memoryTip}</p>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary flex items-center gap-gutter-xs">
+                <i data-lucide="leaf" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Liên hệ thực tế</span>
+              </h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">${item.realWorld}</p>
+            </div>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      initDetail3D(item);
+    }
+
+    function stepOrganelle(delta) {
+      const idx = ORGANELLES_DATA.findIndex(o => o.id === currentDetailId);
+      const nextIdx = (idx + delta + ORGANELLES_DATA.length) % ORGANELLES_DATA.length;
+      navigateTo('detail', ORGANELLES_DATA[nextIdx].id);
+    }
+
+    function initDetail3D(item) {
+      const container = document.getElementById('detail-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      if (!detailRenderer) {
+        const w = container.clientWidth || 440;
+        const h = container.clientHeight || 380;
+        detailScene = new THREE.Scene();
+        detailCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
+        detailCamera.position.set(0, 1.8, 4.2);
+
+        detailRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        detailRenderer.setSize(w, h);
+        detailRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.innerHTML = '';
+        container.appendChild(detailRenderer.domElement);
+
+        if (THREE.OrbitControls) {
+          detailControls = new THREE.OrbitControls(detailCamera, detailRenderer.domElement);
+          detailControls.enableDamping = true;
+          detailControls.autoRotate = true;
+          detailControls.autoRotateSpeed = 1.6;
+        }
+
+        detailScene.add(new THREE.AmbientLight(0xdbeafe, 0.9));
+        const dl = new THREE.DirectionalLight(0x10B981, 1.2);
+        dl.position.set(4, 6, 4);
+        detailScene.add(dl);
+        const dl2 = new THREE.DirectionalLight(0x06B6D4, 0.8);
+        dl2.position.set(-4, 3, -4);
+        detailScene.add(dl2);
+
+        animateDetail3D();
+      }
+
+      if (detailMeshGroup) detailScene.remove(detailMeshGroup);
+      detailMeshGroup = new THREE.Group();
+
+      // Build magnified 3D model for the selected organelle
+      if (item.id === 'cell-wall') {
+        const g = new THREE.CylinderGeometry(1.5, 1.5, 1.2, 6, 1, false, 0, Math.PI * 1.5);
+        detailMeshGroup.add(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: 0x10B981, transparent: true, opacity: 0.7, side: THREE.DoubleSide })));
+      } else if (item.id === 'chloroplast') {
+        const g = new THREE.SphereGeometry(1.25, 28, 20);
+        g.scale(1.4, 0.65, 0.85);
+        detailMeshGroup.add(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: 0x22C55E, transparent: true, opacity: 0.55 })));
+        for (let i = -2; i <= 2; i++) {
+          const grana = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.65, 14), new THREE.MeshPhongMaterial({ color: 0x15803D }));
+          grana.position.set(i * 0.48, 0, 0);
+          detailMeshGroup.add(grana);
+        }
+      } else if (item.id === 'nucleus') {
+        detailMeshGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.3, 32, 32, 0, Math.PI * 1.5), new THREE.MeshPhongMaterial({ color: 0x818CF8, side: THREE.DoubleSide })));
+        detailMeshGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 20), new THREE.MeshPhongMaterial({ color: 0x4338CA })));
+      } else if (item.id === 'mitochondria') {
+        const g = new THREE.SphereGeometry(1.15, 24, 20);
+        g.scale(1.6, 0.7, 0.75);
+        detailMeshGroup.add(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: 0xFB923C, transparent: true, opacity: 0.8 })));
+      } else {
+        const g = new THREE.IcosahedronGeometry(1.2, 1);
+        detailMeshGroup.add(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: item.colorHex, wireframe: false, transparent: true, opacity: 0.85, shininess: 80 })));
+        detailMeshGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })));
+      }
+
+      detailScene.add(detailMeshGroup);
+      handleDetailResize();
+    }
+
+    function animateDetail3D() {
+      requestAnimationFrame(animateDetail3D);
+      if (currentRoute !== 'detail' || !detailRenderer) return;
+      if (detailControls) detailControls.update();
+      detailRenderer.render(detailScene, detailCamera);
+    }
+
+    function handleDetailResize() {
+      const container = document.getElementById('detail-canvas-container');
+      if (!container || !detailRenderer || !detailCamera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      detailCamera.aspect = w / h;
+      detailCamera.updateProjectionMatrix();
+      detailRenderer.setSize(w, h);
+    }
+
+    // =========================================================================
+    // 6. QUIZ LOGIC (10 QUESTIONS + SHUFFLE RETRY)
+    // =========================================================================
+    let quizInitialized = false;
+    let activeQuestions = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
+    function initQuiz(shuffle = false) {
+      quizInitialized = true;
+      activeQuestions = QUIZ_DATA.map(q => ({ ...q }));
+      if (shuffle) {
+        for (let i = activeQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+        }
+      }
+      currentQIndex = 0;
+      quizScore = 0;
+      answeredCurrent = false;
+      document.getElementById('quiz-card').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = activeQuestions[currentQIndex];
+      const total = activeQuestions.length;
+      document.getElementById('quiz-progress-label').textContent = `CÂU ${currentQIndex + 1} / ${total}`;
+      document.getElementById('quiz-score-label').textContent = `ĐIỂM: ${quizScore}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / total) * 100}%`;
+
+      const card = document.getElementById('quiz-card');
+      card.innerHTML = `
+        <h2 class="font-title text-title-md text-dark-on-surface">${currentQIndex + 1}. ${q.question}</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          ${q.options.map((opt, idx) => `
+            <button
+              type="button"
+              onclick="selectQuizOption(${idx})"
+              data-option-idx="${idx}"
+              class="quiz-option w-full text-left px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-cyan-brand font-body text-body-md text-dark-on-surface transition-colors duration-state-change"
+            >
+              <span class="font-label text-label-sm text-dark-secondary mr-gutter-sm">${String.fromCharCode(65 + idx)}.</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden rounded-md p-gutter-md border"></div>
+        <div class="flex justify-end">
+          <button
+            id="btn-next-question"
+            type="button"
+            onclick="nextQuizQuestion()"
+            class="hidden inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-emerald-brand text-dark-on-primary font-label text-label-lg hover:bg-dark-primary transition-colors"
+          >
+            <span>${currentQIndex === total - 1 ? 'Xem kết quả' : 'Câu tiếp theo'}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectQuizOption(idx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = activeQuestions[currentQIndex];
+      const isCorrect = idx === q.correctIndex;
+      if (isCorrect) quizScore++;
+
+      document.getElementById('quiz-score-label').textContent = `ĐIỂM: ${quizScore}`;
+
+      document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-cyan-brand');
+        if (i === q.correctIndex) {
+          btn.classList.add('border-emerald-brand', 'bg-emerald-brand/15', 'text-dark-primary');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add('border-dark-error', 'bg-dark-error-container/30', 'text-dark-error');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.classList.add('border-emerald-brand/40', 'bg-emerald-brand/10');
+        fb.innerHTML = `<p class="font-label text-label-lg text-dark-primary mb-1">Chính xác!</p><p class="font-body text-body-md text-dark-on-surface">${q.explanation}</p>`;
+      } else {
+        fb.classList.add('border-dark-error/40', 'bg-dark-error-container/20');
+        fb.innerHTML = `<p class="font-label text-label-lg text-dark-error mb-1">Chưa chính xác</p><p class="font-body text-body-md text-dark-on-surface">${q.explanation}</p>`;
+      }
+
+      document.getElementById('btn-next-question').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      answeredCurrent = false;
+      if (currentQIndex < activeQuestions.length - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-card').classList.add('hidden');
+      const resultEl = document.getElementById('quiz-result');
+      resultEl.classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      const rank = quizScore >= 9 ? 'Xuất sắc! Bạn đã nắm vững hoàn toàn kiến thức Tế bào Thực vật.'
+        : quizScore >= 7 ? 'Khá tốt! Hãy ôn lại một vài bào quan để đạt điểm tuyệt đối.'
+        : 'Cần ôn tập thêm! Hãy quay lại Mô hình 3D và Thư viện Bào quan nhé.';
+
+      resultEl.innerHTML = `
+        <div class="w-16 h-16 rounded-full bg-emerald-brand/15 border border-emerald-brand/40 flex items-center justify-center text-dark-primary">
+          <i data-lucide="award" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-headline text-headline-lg text-dark-on-surface">Hoàn thành bài luyện tập!</h2>
+        <p class="font-display text-display-lg text-dark-primary tabular-nums">${quizScore} / ${total}</p>
+        <p class="font-body text-body-lg text-dark-on-surface-variant max-w-md">${rank}</p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button
+            type="button"
+            onclick="initQuiz(true)"
+            class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-emerald-brand text-dark-on-primary font-label text-label-lg hover:bg-dark-primary transition-transform hover:scale-105"
+          >
+            <i data-lucide="shuffle" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Làm lại đề ngẫu nhiên</span>
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('home')"
+            class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full glass-panel border border-cyan-brand/30 text-dark-on-surface hover:border-cyan-brand font-label text-label-lg"
+          >
+            <span>Về Mô hình 3D</span>
+          </button>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      renderQuickPills();
+      initMain3D();
+      parseHash();
+      window.addEventListener('hashchange', parseHash);
+    });
+  </script>
+
+
+</body></html>
